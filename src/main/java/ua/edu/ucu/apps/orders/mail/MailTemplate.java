@@ -6,6 +6,10 @@ public interface MailTemplate {
 
     /** "Hi Taras!" for clients under 18, otherwise "Dear Mr. Taras," / "Dear Ms. Olena,". TODO: implement. */
     static String greeting(Client client) {
-        throw new UnsupportedOperationException("TODO");
+        if (client.getAge() < 18) {
+            return "Hi " + client.getName() + "!";
+        }
+        String title = client.getSex() == Sex.MALE ? "Mr." : "Ms.";
+        return "Dear " + title + " " + client.getName() + ",";
     }
 }

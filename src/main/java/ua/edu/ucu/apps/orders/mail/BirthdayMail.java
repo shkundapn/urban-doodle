@@ -4,6 +4,8 @@ package ua.edu.ucu.apps.orders.mail;
 public class BirthdayMail implements MailTemplate {
     @Override
     public Mail create(Client client) {
-        throw new UnsupportedOperationException("TODO");
+        String subject = "Happy birthday, " + client.getName() + "!";
+        String body = MailTemplate.greeting(client) + "\nWishing you a wonderful birthday!";
+        return new Mail(client.getEmail(), subject, body);
     }
 }
